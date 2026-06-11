@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serenity Mind Clinic — Psychiatry & Mental Wellness</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sage: #4a7c59;
+    --sage-light: #d4e8da;
+    --sage-pale: #f0f7f2;
+    --sage-dark: #2d5038;
+    --slate: #2c3e50;
+    --slate-mid: #546e7a;
+    --ivory: #faf8f4;
+    --ivory-warm: #f5f0e8;
+    --text-main: #1e2d24;
+    --text-muted: #5a7064;
+    --border: #c8ddd0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--ivory);
+    color: var(--text-main);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250,248,244,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem;
+    color: var(--sage-dark);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+
+  .nav-logo span {
+    color: var(--sage);
+    font-style: italic;
+  }
+
+  .nav-links {
+    display: flex; gap: 2.2rem; list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--sage-dark); }
+
+  .nav-cta {
+    background: var(--sage);
+    color: #fff !important;
+    padding: 0.55rem 1.3rem;
+    border-radius: 100px;
+    font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--sage-dark) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 92vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    padding: 5rem 5rem 4rem;
+    background: var(--ivory);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 560px; height: 560px;
+    border-radius: 50%;
+    background: var(--sage-pale);
+    z-index: 0;
+  }
+
+  .hero-text { position: relative; z-index: 1; }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--sage-light);
+    color: var(--sage-dark);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--sage);
+    flex-shrink: 0;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.5rem, 4.5vw, 3.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+    margin-bottom: 1.4rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--sage);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+    max-width: 460px;
+    margin-bottom: 2.2rem;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--sage-dark);
+    color: #fff;
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--sage); transform: translateY(-1px); }
+
+  .btn-secondary {
+    color: var(--sage-dark);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: gap 0.2s;
+  }
+
+  .btn-secondary:hover { gap: 10px; }
+
+  .hero-trust {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    display: flex; gap: 2.5rem;
+  }
+
+  .trust-item { text-align: left; }
+
+  .trust-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    color: var(--sage-dark);
+    display: block;
+  }
+
+  .trust-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  /* BREATHING VISUAL — hero right */
+  .hero-visual {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 480px;
+  }
+
+  .breath-container {
+    position: relative;
+    width: 340px; height: 340px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .breath-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid var(--sage);
+    opacity: 0;
+    animation: breathe 5s ease-in-out infinite;
+  }
+
+  .breath-ring:nth-child(1) { width: 120px; height: 120px; animation-delay: 0s; opacity: 0.6; }
+  .breath-ring:nth-child(2) { width: 200px; height: 200px; animation-delay: 0.6s; }
+  .breath-ring:nth-child(3) { width: 280px; height: 280px; animation-delay: 1.2s; }
+  .breath-ring:nth-child(4) { width: 340px; height: 340px; animation-delay: 1.8s; }
+
+  @keyframes breathe {
+    0%, 100% { opacity: 0; transform: scale(0.94); }
+    40% { opacity: 0.35; transform: scale(1); }
+    70% { opacity: 0.15; }
+  }
+
+  .breath-core {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: var(--sage-light);
+    border: 1.5px solid var(--sage);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2;
+    animation: core-pulse 5s ease-in-out infinite;
+  }
+
+  @keyframes core-pulse {
+    0%, 100% { transform: scale(0.95); }
+    50% { transform: scale(1.05); }
+  }
+
+  .breath-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+  }
+
+  .hero-card {
+    position: absolute;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1rem 1.2rem;
+    font-size: 0.82rem;
+    box-shadow: 0 4px 24px rgba(74,124,89,0.08);
+  }
+
+  .hero-card.card-top {
+    top: 30px; right: 0;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .hero-card.card-bottom {
+    bottom: 40px; left: 0;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+
+  .card-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--sage-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+
+  .card-text strong {
+    display: block;
+    font-weight: 600;
+    color: var(--text-main);
+    font-size: 0.85rem;
+  }
+
+  .card-text span { color: var(--text-muted); }
+
+  .rating-row { display: flex; align-items: center; gap: 6px; }
+  .stars { color: #e8a838; font-size: 0.85rem; letter-spacing: 1px; }
+
+  /* SECTION COMMON */
+  section { padding: 5rem 5rem; }
+
+  .section-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+  }
+
+  .section-lead {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    line-height: 1.75;
+  }
+
+  /* SERVICES */
+  .services { background: #fff; }
+
+  .services-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3rem;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 2rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    cursor: default;
+    background: var(--ivory);
+  }
+
+  .service-card:hover {
+    border-color: var(--sage);
+    box-shadow: 0 8px 32px rgba(74,124,89,0.1);
+  }
+
+  .service-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    background: var(--sage-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .service-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+  }
+
+  .service-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* ABOUT / TEAM */
+  .about {
+    background: var(--sage-pale);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-text {}
+
+  .about-features { margin-top: 2rem; display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .feature-row {
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+
+  .feature-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--sage-light);
+    border: 1.5px solid var(--sage);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+
+  .feature-dot::after {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--sage);
+  }
+
+  .feature-row p {
+    font-size: 0.95rem;
+    color: var(--text-main);
+  }
+
+  .about-team {}
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .doctor-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem 1.2rem;
+    text-align: center;
+  }
+
+  .doctor-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    margin: 0 auto 0.9rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: #fff;
+  }
+
+  .doctor-card h4 {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 0.2rem;
+  }
+
+  .doctor-card .specialty {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  /* PROCESS */
+  .process { background: var(--ivory); }
+
+  .process-steps {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px; left: 8%; right: 8%;
+    height: 1px;
+    background: var(--border);
+    z-index: 0;
+  }
+
+  .step { text-align: center; padding: 0 1rem; position: relative; z-index: 1; }
+
+  .step-num {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1.5px solid var(--sage);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--sage-dark);
+    margin: 0 auto 1.2rem;
+  }
+
+  .step h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+  }
+
+  .step p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--sage-dark); }
+
+  .testimonials .section-eyebrow { color: var(--sage-light); }
+  .testimonials .section-title { color: #fff; }
+  .testimonials .section-lead { color: rgba(255,255,255,0.6); }
+
+  .testi-header {
+    margin-bottom: 3rem;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    flex-wrap: wrap; gap: 2rem;
+  }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .testi-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 18px;
+    padding: 2rem;
+  }
+
+  .testi-quote {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  .testi-author {
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .testi-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--sage);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .testi-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #fff;
+    display: block;
+  }
+
+  .testi-role {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.45);
+  }
+
+  /* BOOKING */
+  .booking {
+    background: var(--ivory-warm);
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .booking-form {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2.5rem;
+  }
+
+  .booking-form h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    color: var(--text-main);
+    margin-bottom: 0.4rem;
+  }
+
+  .booking-form .form-sub {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .field { margin-bottom: 1rem; }
+
+  .field label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--slate-mid);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.01em;
+  }
+
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+    background: var(--ivory);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--sage);
+    background: #fff;
+  }
+
+  .field textarea { resize: vertical; min-height: 80px; }
+
+  .submit-btn {
+    width: 100%;
+    padding: 0.95rem;
+    background: var(--sage-dark);
+    color: #fff;
+    font-size: 0.97rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 0.5rem;
+    letter-spacing: 0.01em;
+  }
+
+  .submit-btn:hover { background: var(--sage); transform: translateY(-1px); }
+
+  .booking-info {}
+
+  .info-block { margin-bottom: 2.5rem; }
+
+  .info-block h4 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--sage);
+    margin-bottom: 1rem;
+  }
+
+  .contact-item {
+    display: flex; gap: 10px; align-items: flex-start;
+    margin-bottom: 0.9rem;
+  }
+
+  .contact-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: var(--sage-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .contact-text strong {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  .contact-text span {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .hours-grid {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .hour-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .hour-row:last-child { border-bottom: none; }
+  .hour-row strong { color: var(--text-main); }
+
+  /* FOOTER */
+  footer {
+    background: var(--text-main);
+    color: rgba(255,255,255,0.55);
+    padding: 3rem 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .footer-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .footer-logo span { font-style: italic; color: var(--sage-light); }
+
+  .footer-links { display: flex; gap: 2rem; list-style: none; }
+
+  .footer-links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: #fff; }
+
+  .footer-copy { font-size: 0.8rem; }
+
+  @media (max-width: 900px) {
+    .hero, .about, .booking {
+      grid-template-columns: 1fr;
+      padding: 3rem 2rem;
+      gap: 2.5rem;
+    }
+    .hero-visual { min-height: 300px; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .testi-grid { grid-template-columns: 1fr; }
+    section { padding: 4rem 2rem; }
+    footer { padding: 2rem; flex-direction: column; align-items: flex-start; }
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="nav-logo">Serenity <span>Mind</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">Our Team</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#booking" class="nav-cta">Book Appointment</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Psychiatry &amp; Mental Wellness</div>
+    <h1>A space to <em>breathe</em>,<br>heal, and grow</h1>
+    <p class="hero-desc">
+      Evidence-based psychiatric care in a calm, non-judgmental environment. We work with you — not at you — to find the path forward.
+    </p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">Book a Consultation</a>
+      <a href="#services" class="btn-secondary">Explore services →</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item">
+        <span class="trust-num">2,400+</span>
+        <span class="trust-label">Patients supported</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-num">12 yrs</span>
+        <span class="trust-label">In practice</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-num">4.9★</span>
+        <span class="trust-label">Patient rating</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="breath-container">
+      <div class="breath-ring"></div>
+      <div class="breath-ring"></div>
+      <div class="breath-ring"></div>
+      <div class="breath-ring"></div>
+      <div class="breath-core">
+        <span class="breath-label">Rest</span>
+      </div>
+    </div>
+
+    <div class="hero-card card-top">
+      <div class="card-icon">🔒</div>
+      <div class="card-text">
+        <strong>Fully confidential</strong>
+        <span>HIPAA compliant</span>
+      </div>
+    </div>
+
+    <div class="hero-card card-bottom">
+      <div class="rating-row">
+        <span class="stars">★★★★★</span>
+        <span style="font-size:0.8rem;color:var(--text-muted);">4.9 / 5.0</span>
+      </div>
+      <div class="card-text">
+        <strong>Next slot: Today, 5 PM</strong>
+        <span>Online &amp; in-person available</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div>
+      <p class="section-eyebrow">What we treat</p>
+      <h2 class="section-title">Comprehensive<br>mental health care</h2>
+    </div>
+    <p class="section-lead">From first-time consultations to long-term therapy, we offer evidence-based treatment across the full spectrum of psychiatric conditions.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🧠</div>
+      <h3>Psychiatric Evaluation</h3>
+      <p>Thorough diagnostic assessments covering mood, anxiety, cognitive, and behavioural concerns with a detailed written report.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💬</div>
+      <h3>Psychotherapy</h3>
+      <p>CBT, DBT, and interpersonal therapy delivered in individual or group formats, tailored to your specific goals and pace.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💊</div>
+      <h3>Medication Management</h3>
+      <p>Careful prescribing, regular review, and ongoing adjustments to find the regimen that works best with your biology and lifestyle.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">😴</div>
+      <h3>Sleep Disorders</h3>
+      <p>Assessment and treatment of insomnia, sleep apnoea, circadian rhythm disruption, and other sleep-related conditions.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🤝</div>
+      <h3>Couples &amp; Family</h3>
+      <p>Structured sessions to improve communication, rebuild trust, and strengthen relationships across all family dynamics.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📱</div>
+      <h3>Telepsychiatry</h3>
+      <p>Secure video consultations that bring the same quality of care to wherever you are — at home, at work, or travelling.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / TEAM -->
+<section class="about" id="about">
+  <div class="about-text">
+    <p class="section-eyebrow">Our approach</p>
+    <h2 class="section-title">Psychiatry that sees the whole person</h2>
+    <p class="section-lead" style="margin-bottom:0;">
+      We believe mental health is inseparable from physical health, relationships, and daily life. Every care plan we create is built around your life — not a textbook template.
+    </p>
+    <div class="about-features">
+      <div class="feature-row">
+        <div class="feature-dot"></div>
+        <p>Integrative approach combining biological, psychological, and social factors</p>
+      </div>
+      <div class="feature-row">
+        <div class="feature-dot"></div>
+        <p>No long waiting lists — typically seen within 5 working days</p>
+      </div>
+      <div class="feature-row">
+        <div class="feature-dot"></div>
+        <p>Transparent communication with GPs and other treating specialists</p>
+      </div>
+      <div class="feature-row">
+        <div class="feature-dot"></div>
+        <p>All sessions held under strict confidentiality; records never shared without consent</p>
+      </div>
+    </div>
+  </div>
+  <div class="about-team">
+    <p class="section-eyebrow" style="margin-bottom:1.5rem;">Meet the team</p>
+    <div class="team-grid">
+      <div class="doctor-card">
+        <div class="doctor-avatar" style="background: #4a7c59;">AR</div>
+        <h4>Dr. Amrita Rao</h4>
+        <p class="specialty">Adult Psychiatry &amp; CBT</p>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-avatar" style="background: #2d5038;">SM</div>
+        <h4>Dr. Siddharth Menon</h4>
+        <p class="specialty">Child &amp; Adolescent</p>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-avatar" style="background: #546e7a;">PK</div>
+        <h4>Dr. Priya Krishnan</h4>
+        <p class="specialty">Neuropsychiatry</p>
+      </div>
+      <div class="doctor-card">
+        <div class="doctor-avatar" style="background: #4a7c59;">RN</div>
+        <h4>Dr. Rohan Nair</h4>
+        <p class="specialty">Addiction &amp; Recovery</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div style="text-align:center; max-width:540px; margin:0 auto 1rem;">
+    <p class="section-eyebrow">Getting started</p>
+    <h2 class="section-title">Your first appointment,<br>step by step</h2>
+  </div>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>Book online</h4>
+      <p>Choose a date and time that suits you, in-person or via secure video.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4>Intake form</h4>
+      <p>A short confidential questionnaire helps your doctor prepare before you meet.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>Consultation</h4>
+      <p>A 60-minute initial session to understand your history, concerns, and goals.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4>Care plan</h4>
+      <p>A personalised treatment roadmap, shared with you in plain language.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testi-header">
+    <div>
+      <p class="section-eyebrow">Patient voices</p>
+      <h2 class="section-title">What our patients say</h2>
+    </div>
+    <p class="section-lead">Shared with consent. Names changed for privacy.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <p class="testi-quote">"For the first time in years I felt genuinely heard — not rushed, not labelled. The treatment plan they built for me actually fits my life."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">R</div>
+        <div>
+          <span class="testi-name">Rahul M.</span>
+          <span class="testi-role">Anxiety &amp; Depression</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">"I was sceptical about telepsychiatry but it has been seamless. My daughter now has continuity of care even when we travel."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">S</div>
+        <div>
+          <span class="testi-name">Sunita P.</span>
+          <span class="testi-role">Parent, adolescent care</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">"After three years of misdiagnosis elsewhere, Dr. Rao identified my condition in two sessions. The right diagnosis changed everything."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div>
+          <span class="testi-name">Ananya V.</span>
+          <span class="testi-role">Bipolar &amp; ADHD</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="booking-form">
+    <h3>Request an appointment</h3>
+    <p class="form-sub">We'll confirm within 24 hours. All fields are confidential.</p>
+
+    <div class="form-row">
+      <div class="field">
+        <label>First name</label>
+        <input type="text" placeholder="Arjun">
+      </div>
+      <div class="field">
+        <label>Last name</label>
+        <input type="text" placeholder="Sharma">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Email address</label>
+      <input type="email" placeholder="arjun@example.com">
+    </div>
+
+    <div class="field">
+      <label>Phone number</label>
+      <input type="tel" placeholder="+91 98765 43210">
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label>Service needed</label>
+        <select>
+          <option>Psychiatric evaluation</option>
+          <option>Psychotherapy</option>
+          <option>Medication review</option>
+          <option>Sleep disorders</option>
+          <option>Couples / Family</option>
+          <option>Telepsychiatry</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Preferred format</label>
+        <select>
+          <option>In-person</option>
+          <option>Video call</option>
+          <option>Either</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Brief note (optional)</label>
+      <textarea placeholder="Anything you'd like the doctor to know before the appointment…"></textarea>
+    </div>
+
+    <button class="submit-btn">Request appointment →</button>
+  </div>
+
+  <div class="booking-info">
+    <p class="section-eyebrow" style="margin-bottom:2rem;">Contact &amp; hours</p>
+
+    <div class="info-block">
+      <h4>Reach us</h4>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-text">
+          <strong>+91 487 234 5678</strong>
+          <span>Mon – Sat, 9 AM to 7 PM</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-text">
+          <strong>hello@serenitymind.in</strong>
+          <span>Replies within 4 hours</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-text">
+          <strong>12 Wellness Square, Round South</strong>
+          <span>Thrissur, Kerala 680001</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <h4>Clinic hours</h4>
+      <div class="hours-grid">
+        <div class="hour-row"><strong>Monday – Friday</strong><span>9:00 AM – 7:00 PM</span></div>
+        <div class="hour-row"><strong>Saturday</strong><span>9:00 AM – 2:00 PM</span></div>
+        <div class="hour-row"><strong>Sunday</strong><span>Closed</span></div>
+      </div>
+    </div>
+
+    <div style="background: var(--sage-pale); border: 1px solid var(--border); border-radius: 14px; padding: 1.2rem 1.4rem;">
+      <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.65;">
+        <strong style="color:var(--sage-dark);">Crisis support:</strong> If you or someone you know is in immediate distress, call <strong style="color:var(--sage-dark);">iCall: 9152987821</strong> or visit your nearest emergency department.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">Serenity <span>Mind</span> Clinic</a>
+  <ul class="footer-links">
+    <li><a href="#">Privacy policy</a></li>
+    <li><a href="#">Terms of service</a></li>
+    <li><a href="#">Careers</a></li>
+    <li><a href="#">For GPs</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Serenity Mind Clinic. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
